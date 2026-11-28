@@ -35,7 +35,7 @@ color-scheme:light;
 [hidden]{display:none!important}
 /* 사진 확대 막기 */
 html{touch-action:pan-x pan-y}
-img,.arch,.map image{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+img,.arch,.gallery,.map image{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .arch img{pointer-events:none}
 
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
@@ -138,6 +138,9 @@ fieldset{border:0;margin:0;padding:0}
 .sig{margin-top:28px;font-family:var(--f-latin);letter-spacing:.3em;font-size:12px;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:60;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:28px}
+.gallery img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;pointer-events:none;grid-column:span 6;aspect-ratio:16/9}
+.gallery img.p{grid-column:span 2;aspect-ratio:3/4}
 .copy{margin:0;padding:8px 24px max(28px,env(safe-area-inset-bottom,0px));text-align:center;font-family:var(--f-latin);font-size:11px;letter-spacing:.08em;color:#9a9a94}
 </style>
 </head>
@@ -232,6 +235,11 @@ fieldset{border:0;margin:0;padding:0}
 </div>
 </div>
 </section>
+<section aria-labelledby="t-gal">
+<p class="eyebrow">Galerie</p>
+<h2 id="t-gal">갤러리</h2>
+<div class="gallery"><img src="gallery/g1.jpg" alt="갤러리 사진" loading="lazy" draggable="false"><img src="gallery/g2.jpg" alt="갤러리 사진" loading="lazy" draggable="false"><img src="gallery/g3.jpg" alt="갤러리 사진" loading="lazy" draggable="false" class="p"><img src="gallery/g6.jpg" alt="갤러리 사진" loading="lazy" draggable="false" class="p"><img src="gallery/g7.jpg" alt="갤러리 사진" loading="lazy" draggable="false" class="p"><img src="gallery/g4.jpg" alt="갤러리 사진" loading="lazy" draggable="false"><img src="gallery/g5.jpg" alt="갤러리 사진" loading="lazy" draggable="false"></div>
+</section>
 <p class="copy">Copyright Daehyeon &amp; Jooeun</p>
 </div>
 <button class="note-btn" id="noteBtn" aria-pressed="false" aria-label="음악 재생"><span aria-hidden="true">♪</span></button>
@@ -240,6 +248,8 @@ fieldset{border:0;margin:0;padding:0}
 <div class="toast" id="toast" hidden></div>
 <script>
 (function(){
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+document.addEventListener('contextmenu',e=>{ if(e.target.tagName==='IMG') e.preventDefault(); });
 const $ = s => document.querySelector(s);
 let tt;
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,1800); }
