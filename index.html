@@ -58,7 +58,8 @@ background:radial-gradient(120% 80% at 50% 110%,#C9D6C6 0%,#DCE5D8 45%,#EEF2EC 1
 .hero > *{animation:rise .9s ease both}
 .hero > *:nth-child(2){animation-delay:.12s}.hero > *:nth-child(3){animation-delay:.24s}.hero > *:nth-child(4){animation-delay:.36s}
 @keyframes rise{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
-.greet{font-family:var(--f-display);font-size:16px;line-height:2.1}
+.greet{font-family:var(--f-display);font-size:16px;line-height:2.1;margin:0}
+.greet+.greet{margin-top:1.4em}
 .parents{margin-top:36px;display:grid;gap:8px;font-size:15px}
 .parents b{font-family:var(--f-display);font-weight:700;margin-left:6px}
 .parents .rel{color:var(--muted);font-size:13px}
@@ -150,13 +151,18 @@ fieldset{border:0;margin:0;padding:0}
 <p class="eyebrow">Invitation</p>
 <h2 id="t-greet">소중한 분들을 초대합니다</h2>
 <p class="greet">
-안녕하세요 김대현 김주은입니다.<br>
-저희 결혼식에 초대합니다<br>
-맛있는 식사와 함께 기다릴게요<br>
-감사합니다 !
+안녕하세요? 김대현, 김주은입니다.<br>
+저희 결혼식에 초대합니다!
+</p>
+<p class="greet">
+소중한 분들과 기쁨을 나누고 싶습니다.<br>
+귀한 발걸음 해주시면 감사하겠습니다.
+</p>
+<p class="greet">
+맛있는 식사와 함께 기다리겠습니다:)
 </p>
 <div class="parents">
-<p><span class="rel">신랑</span><b>김대현</b><span class="rel" style="margin:0 10px">·</span><span class="rel">신부</span><b>김주은</b></p>
+<p><span class="rel">신랑</span><b>김대현</b><span class="rel" style="margin:0 10px">·</span><span class="rel">신부</span><b>김주은</b><span class="rel" style="margin-left:6px">드림</span></p>
 </div>
 
 </section>
